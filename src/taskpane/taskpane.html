@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Issue Checklist</title>
+
+  <!-- Office JavaScript API -->
+  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+
+<body>
+  <main id="app">
+    <header class="app-header">
+      <h1>Employee Issue Checklist</h1>
+      <p class="subtitle">Triage the issue, tick each step, then insert it into the email.</p>
+    </header>
+
+    <!-- Category picker: loads a template of checklist items -->
+    <section class="controls">
+      <label for="category">Issue type</label>
+      <select id="category" aria-label="Issue type">
+        <option value="it">IT / Hardware &amp; Software</option>
+        <option value="hr">HR / People</option>
+        <option value="access">Account &amp; Access</option>
+        <option value="onboarding">Onboarding</option>
+        <option value="offboarding">Offboarding</option>
+        <option value="general">General Issue</option>
+      </select>
+
+      <label for="employee">Employee name (optional)</label>
+      <input id="employee" type="text" placeholder="e.g. Jane Doe" autocomplete="off" />
+
+      <div class="priority-row">
+        <span>Priority</span>
+        <div class="priority-buttons" role="radiogroup" aria-label="Priority">
+          <button type="button" class="pri" data-priority="Low">Low</button>
+          <button type="button" class="pri active" data-priority="Medium">Medium</button>
+          <button type="button" class="pri" data-priority="High">High</button>
+          <button type="button" class="pri" data-priority="Urgent">Urgent</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The live checklist -->
+    <section class="checklist-section">
+      <div class="checklist-head">
+        <h2>Checklist</h2>
+        <span id="progress" class="progress">0 / 0 done</span>
+      </div>
+      <ul id="checklist" class="checklist"></ul>
+
+      <div class="add-item">
+        <input id="new-item" type="text" placeholder="Add a custom step…" autocomplete="off" />
+        <button id="add-btn" type="button" class="secondary">Add</button>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <footer class="actions">
+      <button id="insert-btn" type="button" class="primary">Insert into email</button>
+      <button id="reset-btn" type="button" class="ghost">Reset</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <script type="text/javascript" src="taskpane.js"></script>
+</body>
+</html>

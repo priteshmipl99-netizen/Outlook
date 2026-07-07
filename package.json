@@ -1,0 +1,20 @@
+{
+  "name": "outlook-employee-issue-checklist",
+  "version": "1.0.0",
+  "description": "An Outlook add-in that embeds a ribbon button for building and inserting employee-issue checklists into emails.",
+  "author": "Employee Support Tools",
+  "license": "MIT",
+  "scripts": {
+    "start": "office-addin-debugging start manifest.xml",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "dev-server": "http-server . -S -C node_modules/office-addin-dev-certs/certificate/localhost.crt -K node_modules/office-addin-dev-certs/certificate/localhost.key -p 3000 --cors",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "sideload": "office-addin-debugging start manifest.xml desktop"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "office-addin-debugging": "^6.0.0",
+    "office-addin-dev-certs": "^1.13.0",
+    "office-addin-manifest": "^1.13.0"
+  }
+}
